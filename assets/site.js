@@ -58,7 +58,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&demoWindow&
     });
   }
 
-  const revealItems = document.querySelectorAll('.story-intro,.pillar,.lab-heading,.demo-shell,.design-heading,.design-card,.journey-card');
+  const revealItems = document.querySelectorAll('.story-intro,.lab-heading,.design-heading,.journey-card');
   if (!motionOff && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
