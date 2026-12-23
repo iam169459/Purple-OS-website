@@ -78,3 +78,10 @@ h1{font-size:clamp(56px,6.9vw,86px);line-height:.99;letter-spacing:-.085em;margi
 @media(max-width:650px){.orbital-object{width:68%;right:-8%;top:-4%;opacity:.54}.hero-desktop{transform:none}.hero-words,.hero-card,.hero-dock,.workspace-words,.desktop-shortcuts,.demo-dock{transform:none}.demo-window{transform:translate(-50%,-48%)}.demo-workspace:before{transform:none}.pillar>* ,.design-card>*{transform:none}}
 @media(hover:hover) and (pointer:fine){.hero-desktop:hover{box-shadow:0 55px 120px #020108b8,0 0 90px #986be64a}}
 @media(prefers-reduced-motion:reduce){.orbital-object,.orbital-core,.orbital-ring,.hero-desktop,.demo-shell,.pillar,.design-card,.journey-core,.reveal-3d{animation:none!important;transition:none!important}.reveal-3d{opacity:1;transform:none}}
+
+
+/* Preserve centered docks when 3D depth is reduced on touch screens. */
+@media(max-width:650px){
+  .hero-dock{transform:translateX(-50%)}
+  .demo-dock{transform:translateX(-50%)}
+}
