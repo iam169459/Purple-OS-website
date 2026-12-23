@@ -23,3 +23,55 @@ function closeApp(){if(demoWindow)demoWindow.hidden=true;showToast('Back to your
 document.querySelectorAll('[data-app]').forEach(button=>button.addEventListener('click',()=>openApp(button.dataset.app)));
 document.querySelector('.window-close')?.addEventListener('click',closeApp);
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&demoWindow&&!demoWindow.hidden)closeApp();});
+
+// --- Pointer-responsive 3D depth and gentle scroll reveals ---
+(() => {
+  const motionOff = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer && !motionOff) {
+    const tiltTargets = document.querySelectorAll('.hero-desktop,.demo-shell,.pillar,.design-card,.journey-core');
+    tiltTargets.forEach((element) => {
+      element.addEventListener('pointermove', (event) => {
+        const rect = element.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const max = element.matches('.hero-desktop,.demo-shell') ? 5 : 7;
+        element.style.setProperty('--rx', ((0.5 - y) * max).toFixed(2) + 'deg');
+        element.style.setProperty('--ry', ((x - 0.5) * max * 1.35).toFixed(2) + 'deg');
+      });
+      element.addEventListener('pointerleave', () => {
+        element.style.setProperty('--rx', '0deg');
+        element.style.setProperty('--ry', '0deg');
+      });
+    });
+    const scene = document.querySelector('.hero-visual');
+    scene?.addEventListener('pointermove', (event) => {
+      const rect = scene.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      scene.style.setProperty('--scene-x', (x * 18).toFixed(1) + 'px');
+      scene.style.setProperty('--scene-y', (y * 15).toFixed(1) + 'px');
+    });
+    scene?.addEventListener('pointerleave', () => {
+      scene.style.setProperty('--scene-x', '0px');
+      scene.style.setProperty('--scene-y', '0px');
+    });
+  }
+
+  const revealItems = document.querySelectorAll('.story-intro,.pillar,.lab-heading,.demo-shell,.design-heading,.design-card,.journey-card');
+  if (!motionOff && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach((element, index) => {
+      element.classList.add('reveal-3d');
+      element.style.transitionDelay = (index % 3) * 65 + 'ms';
+      observer.observe(element);
+    });
+  }
+})();
