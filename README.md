@@ -1,26 +1,28 @@
 # Purple OS website
 
-Static website source for GitHub Pages.
+Public-facing showcase for Purple OS. The OS itself is a private project; this repository contains only the public website and illustrative interface artwork built with HTML and CSS.
 
 ## Preview locally
 
 From the repository root:
 
 ```sh
-python3 -m http.server 8000 --directory docs
+python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
 
 ## Publish with GitHub Pages
 
-In the repository settings, open **Pages**, choose **Deploy from a branch**, select the `main` branch and the `/docs` folder, then save. Once the website branch is merged, GitHub Pages will publish the site at the repository's Pages URL.
+In repository settings, open **Pages**, choose **Deploy from a branch**, select the `main` branch and the `/(root)` folder, then save.
 
-The site deliberately links to the repository build guide instead of offering a download button: the repository currently has no published GitHub Release assets. All screenshots are existing repository assets under `docs/`.
+## Privacy
+
+The site intentionally does not link to the private OS repository or expose source code, build instructions, internal documentation, roadmap details, or private screenshots. The desktop shown on the page is an original CSS concept illustration, not a screenshot of a released build.
 
 ## Files
 
-- `index.html` — page structure and verified project copy
-- `assets/site.css` — responsive Purple Midnight design
-- `assets/site.js` — mobile navigation, year and copy button
-- `assets/favicon.svg` — simple Purple OS mark
+- `index.html` — public landing page
+- `assets/site.css` — responsive glassmorphism design
+- `assets/site.js` — mobile navigation and year
+- `assets/favicon.svg` — site icon
