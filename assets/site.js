@@ -75,3 +75,61 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&demoWindow&
     });
   }
 })();
+
+
+// --- Professional navigation state and reading progress ---
+(() => {
+  const header = document.querySelector('#site-header');
+  const progress = document.querySelector('#scroll-progress-bar');
+  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const sections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  let queued = false;
+  const updatePageChrome = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    if (progress) progress.style.width = Math.min(100, Math.max(0, percent)) + '%';
+    header?.classList.toggle('is-scrolled', window.scrollY > 12);
+    queued = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!queued) {
+      queued = true;
+      window.requestAnimationFrame(updatePageChrome);
+    }
+  }, { passive: true });
+  updatePageChrome();
+
+  if ('IntersectionObserver' in window) {
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.getAttribute('href') === '#' + entry.target.id;
+          if (active) link.classList.add('is-active');
+          else link.classList.remove('is-active');
+        });
+      });
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+    sections.forEach(section => activeObserver.observe(section));
+  }
+
+  const glowTargets = document.querySelectorAll('.pillar,.design-card');
+  const pointerFine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (pointerFine && !reduceMotion) {
+    glowTargets.forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--pointer-x', ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+        card.style.setProperty('--pointer-y', ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--pointer-x', '50%');
+        card.style.setProperty('--pointer-y', '50%');
+      });
+    });
+  }
+})();
